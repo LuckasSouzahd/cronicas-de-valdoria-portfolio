@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Crônicas de Valdoria OT — Portfólio de Luckas Souza</title>
+<meta name="description" content="Vitrine de portfólio do projeto Crônicas de Valdoria OT: portal de servidor MMORPG original com mapa interativo, vocações, guildas, houses, mercado e painel do dono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b1d12; --ink-soft:#5a4632;
+  --parch:#f4e7c8; --parch-2:#ecd9ab; --parch-3:#e2c98f;
+  --stone:#1c1510; --stone-2:#2a2019; --stone-3:#3a2c20;
+  --gold:#b8862b; --gold-2:#e3bc5e; --gold-3:#f6dd9a;
+  --red:#8e2f22; --green:#3f6b35; --blue:#2e5f7a; --purple:#5b3a8e;
+  --line:#c9a961;
+  --shadow:0 18px 40px rgba(43,29,18,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink);
+  font-family:"Alegreya Sans",system-ui,sans-serif; font-size:17px; line-height:1.55;
+  background:
+    radial-gradient(1200px 500px at 50% -120px, rgba(227,188,94,.35), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(139,105,20,.045) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg,#f7ecd2, var(--parch) 30%, #efdcb2);
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+h1,h2,h3,.serif{font-family:"Cinzel",serif; line-height:1.12; margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit; cursor:pointer; min-height:40px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+section{padding:72px 0}
+.kicker{font-family:"Alegreya Sans"; font-weight:800; letter-spacing:.22em; text-transform:uppercase; font-size:.74rem; color:var(--red)}
+.sec-head{max-width:760px; margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem); font-weight:900; margin:10px 0 12px}
+.sec-head p{color:var(--ink-soft); font-size:1.06rem}
+.rule{height:3px; width:120px; margin-top:18px; background:linear-gradient(90deg,var(--gold),transparent); border-radius:2px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:linear-gradient(180deg,#241a12,#1c1510);
+  border-bottom:2px solid var(--gold);
+  color:var(--parch);
+}
+.topbar .wrap{display:flex; align-items:center; gap:18px; min-height:60px; flex-wrap:wrap; padding-top:6px; padding-bottom:6px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; min-height:44px}
+.brand .crest{
+  width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%, var(--gold-3), var(--gold) 70%);
+  color:#3a2708; font-family:"Cinzel"; font-weight:900; font-size:1.15rem;
+  clip-path:polygon(50% 0,100% 18%,100% 62%,50% 100%,0 62%,0 18%);
+}
+.brand b{font-family:"Cinzel"; font-size:1.02rem; letter-spacing:.04em; display:block; line-height:1.1}
+.brand small{color:var(--gold-2); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; font-weight:700}
+.topnav{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap}
+.topnav a{
+  text-decoration:none; color:#e9d9b4; font-weight:700; font-size:.92rem;
+  padding:10px 13px; border-radius:8px; min-height:42px; display:inline-flex; align-items:center;
+}
+.topnav a:hover{background:rgba(227,188,94,.16); color:#fff}
+.topnav a.cta{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2e1f05}
+.topnav a.cta:hover{filter:brightness(1.07)}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 420px at 78% -60px, rgba(227,188,94,.28), transparent 62%),
+    radial-gradient(700px 380px at 8% 110%, rgba(142,47,34,.35), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 90px, transparent 90px 180px),
+    linear-gradient(180deg,#241a12, var(--stone) 55%, #171009);
+  color:var(--parch); padding:64px 0 78px; border-bottom:4px double var(--gold);
+  overflow:hidden;
+}
+.hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:48px; align-items:center}
+.hero .kicker{color:var(--gold-2)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.3rem); font-weight:900; margin:14px 0 16px; color:#fdf3d8}
+.hero h1 .gold{color:var(--gold-2)}
+.hero .lead{font-size:1.16rem; color:#e6d3a8; max-width:34rem}
+.hero .lead strong{color:#fff}
+.hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin:28px 0 30px}
+.btn{
+  display:inline-flex; align-items:center; gap:9px; text-decoration:none; font-weight:800;
+  padding:13px 22px; border-radius:10px; min-height:50px; border:2px solid var(--gold);
+  transition:transform .15s ease, filter .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2e1f05; box-shadow:0 10px 24px rgba(184,134,43,.35)}
+.btn-ghost{color:var(--gold-3); background:rgba(227,188,94,.08)}
+.hero-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:560px}
+.hstat{
+  background:rgba(244,231,200,.07); border:1px solid rgba(227,188,94,.4); border-radius:12px;
+  padding:12px 10px; text-align:center;
+}
+.hstat b{font-family:"Cinzel"; font-size:1.55rem; color:var(--gold-2); display:block; line-height:1}
+.hstat span{font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:#d9c491; font-weight:700}
+.hero-note{margin-top:18px; font-size:.9rem; color:#c9b183}
+
+/* mockup da tela do servidor */
+.mock{
+  background:linear-gradient(180deg,#3a2c20,#241a12);
+  border:2px solid var(--gold); border-radius:16px; box-shadow:0 30px 70px rgba(0,0,0,.55);
+  overflow:hidden; transform:rotate(.6deg);
+}
+.mock-bar{
+  display:flex; align-items:center; gap:8px; padding:11px 16px;
+  background:linear-gradient(180deg,#4a3826,#33261a); border-bottom:1px solid rgba(227,188,94,.5);
+  font-family:"Cinzel"; font-weight:700; font-size:.86rem; letter-spacing:.06em; color:var(--gold-3);
+}
+.mock-bar .dot{width:11px;height:11px;border-radius:50%;background:#7a5c2e;border:1px solid var(--gold-2)}
+.mock-bar .online{margin-left:auto; font-family:"Alegreya Sans"; font-size:.8rem; color:#a8d68f; font-weight:800; letter-spacing:0}
+.mock-body{display:grid; grid-template-columns:128px 1fr 150px; min-height:380px}
+.mock-side{background:rgba(0,0,0,.28); padding:14px 10px; display:flex; flex-direction:column; gap:5px}
+.mock-side span{
+  font-size:.8rem; font-weight:700; color:#d9c491; padding:7px 10px; border-radius:7px;
+}
+.mock-side span.on{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2e1f05}
+.mock-main{padding:16px; background:
+  radial-gradient(300px 160px at 50% 0, rgba(227,188,94,.14), transparent 70%),
+  linear-gradient(180deg,#2e2117,#241a12)}
+.mock-main h3{color:#fdf3d8; font-size:1.12rem; margin-bottom:4px}
+.mock-main .sub{color:#c9b183; font-size:.84rem; margin-bottom:14px}
+.bar-row{display:grid; grid-template-columns:52px 1fr 64px; align-items:center; gap:9px; margin:8px 0; font-size:.76rem; font-weight:800; color:#e6d3a8}
+.bar{height:14px; border-radius:7px; background:#120d08; border:1px solid rgba(227,188,94,.55); overflow:hidden}
+.bar i{display:block; height:100%; border-radius:6px}
+.bar .hp{width:86%; background:linear-gradient(90deg,#7e2418,#c0392b)}
+.bar .mp{width:64%; background:linear-gradient(90deg,#1d4e6b,#2e86b8)}
+.bar .xp{width:72%; background:linear-gradient(90deg,#8a6414,var(--gold-2))}
+.mock-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
+.mcard{background:rgba(244,231,200,.08); border:1px solid rgba(227,188,94,.35); border-radius:10px; padding:11px 12px}
+.mcard b{color:var(--gold-2); font-family:"Cinzel"; font-size:.92rem; display:block}
+.mcard span{font-size:.8rem; color:#d9c491}
+.mock-news{margin-top:12px; background:rgba(244,231,200,.06); border-left:3px solid var(--gold); border-radius:0 10px 10px 0; padding:10px 13px}
+.mock-news b{color:#fdf3d8; font-size:.9rem}
+.mock-news p{font-size:.82rem; color:#c9b183}
+.mock-right{background:rgba(0,0,0,.28); padding:14px 12px; display:flex; flex-direction:column; gap:12px}
+.mock-right h4{margin:0; font-family:"Cinzel"; font-size:.74rem; letter-spacing:.14em; color:var(--gold-2)}
+.minimap{border:2px solid var(--gold); border-radius:8px; overflow:hidden; background:#17384a}
+.minimap svg{display:block; width:100%; height:auto}
+.rank{font-size:.8rem; color:#e6d3a8; display:flex; flex-direction:column; gap:6px}
+.rank div{display:flex; justify-content:space-between; gap:8px}
+.rank b{color:var(--gold-2)}
+
+/* ---------- funcionalidades ---------- */
+.feat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.feat{
+  background:linear-gradient(180deg,#fdf6df,#f7ead0);
+  border:1px solid var(--line); border-radius:16px; padding:24px 22px;
+  box-shadow:0 8px 22px rgba(43,29,18,.12);
+}
+.feat .ico{
+  width:50px;height:50px;border-radius:12px; display:grid; place-items:center; margin-bottom:14px;
+  background:linear-gradient(180deg,var(--stone-3),var(--stone)); color:var(--gold-2);
+  border:1px solid var(--gold);
+}
+.feat .ico svg{width:27px;height:27px}
+.feat h3{font-size:1.18rem; margin-bottom:8px}
+.feat p{color:var(--ink-soft); font-size:.96rem}
+.feat ul{margin:12px 0 0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:6px}
+.feat li{
+  font-size:.78rem; font-weight:800; color:#6b4e12; background:rgba(184,134,43,.14);
+  border:1px solid rgba(184,134,43,.45); padding:4px 10px; border-radius:999px;
+}
+
+/* ---------- classes ---------- */
+.classes-sec{background:linear-gradient(180deg,#241a12,var(--stone) 40%,#171009); color:var(--parch); border-top:4px double var(--gold); border-bottom:4px double var(--gold)}
+.classes-sec .sec-head p{color:#d9c491}
+.classes-sec .kicker{color:var(--gold-2)}
+.class-layout{display:grid; grid-template-columns:1.25fr .75fr; gap:26px; align-items:start}
+.class-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.class-card{
+  text-align:center; padding:20px 10px 16px; border-radius:16px; cursor:pointer;
+  background:linear-gradient(180deg,rgba(244,231,200,.09),rgba(244,231,200,.03));
+  border:2px solid rgba(227,188,94,.35); color:var(--parch);
+  transition:border-color .15s ease, transform .15s ease, background .15s ease;
+  min-height:44px; width:100%;
+}
+.class-card:hover{transform:translateY(-3px); border-color:var(--gold-2)}
+.class-card.sel{border-color:var(--gold-2); background:linear-gradient(180deg,rgba(227,188,94,.22),rgba(227,188,94,.06)); box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.class-card canvas{width:96px; height:120px; image-rendering:pixelated; image-rendering:crisp-edges}
+.class-card b{font-family:"Cinzel"; display:block; margin-top:10px; font-size:1.02rem; color:#fdf3d8}
+.class-card span{font-size:.8rem; color:#c9b183; font-weight:700}
+.class-detail{
+  background:linear-gradient(180deg,#fdf6df,#f3e3bc); color:var(--ink);
+  border:2px solid var(--gold); border-radius:16px; padding:24px; box-shadow:var(--shadow);
+}
+.class-detail h3{font-size:1.5rem; margin-bottom:6px}
+.class-detail .role{color:var(--red); font-weight:800; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase}
+.class-detail p{color:var(--ink-soft); margin:10px 0 16px}
+.attr{display:grid; grid-template-columns:86px 1fr; align-items:center; gap:10px; margin:7px 0; font-size:.84rem; font-weight:800}
+.attr .bar{background:#e7d3a3; border-color:var(--line)}
+.attr .bar i{background:linear-gradient(90deg,var(--red),var(--gold))}
+.swatches{margin-top:18px}
+.swatches p{margin:0 0 9px; font-weight:800; font-size:.88rem; color:var(--ink)}
+.swatch-row{display:flex; gap:9px; flex-wrap:wrap}
+.swatch{
+  width:40px; height:40px; border-radius:50%; border:3px solid #fff;
+  box-shadow:0 0 0 2px var(--line), 0 4px 10px rgba(43,29,18,.25); padding:0;
+}
+.swatch.sel{box-shadow:0 0 0 3px var(--red), 0 4px 10px rgba(43,29,18,.3)}
+.class-note{margin-top:16px; font-size:.86rem; color:#c9b183}
+</style>
+</head>
+<body>
+<style>
+/* ---------- mapa ---------- */
+.map-sec{background:
+  radial-gradient(900px 420px at 50% -80px, rgba(227,188,94,.22), transparent 60%),
+  linear-gradient(180deg,#171009,var(--stone) 30%,#120c07);
+  color:var(--parch); border-bottom:4px double var(--gold)}
+.map-sec .sec-head p{color:#d9c491}
+.map-sec .kicker{color:var(--gold-2)}
+.map-layout{display:grid; grid-template-columns:1fr 320px; gap:22px; align-items:start}
+.map-frame{
+  background:linear-gradient(180deg,#3a2c20,#241a12);
+  border:2px solid var(--gold); border-radius:18px; padding:14px;
+  box-shadow:0 30px 70px rgba(0,0,0,.55);
+}
+.map-tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.chip{
+  border:1.5px solid rgba(227,188,94,.6); background:rgba(244,231,200,.07); color:#e9d9b4;
+  font-weight:800; font-size:.86rem; padding:8px 15px; border-radius:999px; min-height:40px;
+}
+.chip:hover{border-color:var(--gold-2); color:#fff}
+.chip.on{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2e1f05; border-color:var(--gold-2)}
+.map-zoom{margin-left:auto; display:flex; gap:7px}
+.zbtn{
+  width:42px; height:42px; border-radius:10px; border:1.5px solid rgba(227,188,94,.6);
+  background:rgba(244,231,200,.07); color:var(--gold-3); font-size:1.15rem; font-weight:900; line-height:1;
+}
+.zbtn:hover{background:rgba(227,188,94,.2)}
+.zbtn.wide{width:auto; padding:0 14px; font-size:.86rem}
+.map-viewport{
+  border:2px solid rgba(227,188,94,.65); border-radius:12px; overflow:hidden;
+  background:#12303f; position:relative;
+}
+.map-viewport svg{display:block; width:100%; height:auto}
+.map-legend{
+  display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px;
+  font-size:.84rem; font-weight:700; color:#d9c491;
+}
+.map-legend span{display:inline-flex; align-items:center; gap:7px}
+.lg-dot{width:13px;height:13px;border-radius:50%;border:2px solid #fdf3d8; display:inline-block}
+.lg-line{width:26px;height:0;border-top:3px dashed #e8c468; display:inline-block}
+.region-panel{
+  background:linear-gradient(180deg,#fdf6df,#f3e3bc); color:var(--ink);
+  border:2px solid var(--gold); border-radius:16px; padding:22px; box-shadow:var(--shadow);
+}
+.region-panel .tag{
+  display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:#fff; background:var(--red); padding:4px 11px; border-radius:999px; margin-bottom:10px;
+}
+.region-panel h3{font-size:1.45rem; margin-bottom:8px}
+.region-panel p{color:var(--ink-soft); font-size:.97rem}
+.region-facts{margin:16px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+.region-facts li{
+  display:flex; justify-content:space-between; gap:12px; font-size:.9rem;
+  border-top:1px dashed var(--line); padding-top:9px;
+}
+.region-facts b{color:#6b4e12}
+.region-list{margin-top:18px}
+.region-list h4{font-family:"Cinzel"; font-size:.8rem; letter-spacing:.14em; color:var(--gold-2); margin:0 0 10px}
+.region-btns{display:flex; flex-wrap:wrap; gap:7px}
+.region-btn{
+  border:1.5px solid rgba(227,188,94,.55); background:rgba(244,231,200,.06); color:#e9d9b4;
+  font-weight:700; font-size:.84rem; padding:8px 13px; border-radius:999px; min-height:40px;
+}
+.region-btn:hover{border-color:var(--gold-2); color:#fff}
+.region-btn.sel{background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#2e1f05; border-color:var(--gold-2)}
+.map-note{margin-top:14px; font-size:.86rem; color:#c9b183}
+.marker{cursor:pointer}
+.marker circle.core{stroke:#fdf3d8; stroke-width:2.4}
+.marker text{font-family:"Alegreya Sans"; font-weight:800; fill:#fdf3d8; paint-order:stroke; stroke:rgba(18,12,7,.85); stroke-width:4px; stroke-linejoin:round}
+.marker .halo{fill:none; stroke:var(--gold-3); stroke-width:2.5; opacity:0}
+.marker.sel .halo{opacity:1; animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{r:14; opacity:.95}100%{r:30; opacity:0}}
+.region-label{font-family:"Cinzel"; font-weight:700; fill:rgba(43,29,18,.72); letter-spacing:.14em}
+.sea-label{font-family:"Cinzel"; font-style:italic; fill:rgba(220,240,250,.55); letter-spacing:.3em}
+
+/* ---------- tecnologias ---------- */
+.tech-layout{display:grid; grid-template-columns:.9fr 1.1fr; gap:26px; align-items:start}
+.tech-card{
+  background:linear-gradient(180deg,#2a2019,#1c1510); color:var(--parch);
+  border:2px solid var(--gold); border-radius:16px; padding:26px; box-shadow:var(--shadow);
+}
+.tech-card h3{color:var(--gold-2); font-size:1.25rem; margin-bottom:16px}
+.tech-tags{display:flex; flex-wrap:wrap; gap:8px}
+.tech-tags span{
+  font-weight:800; font-size:.88rem; color:#fdf3d8;
+  background:rgba(227,188,94,.13); border:1px solid rgba(227,188,94,.55);
+  padding:8px 14px; border-radius:999px;
+}
+.tech-card p{color:#c9b183; font-size:.92rem; margin-top:18px}
+.skill-rows{display:grid; gap:12px}
+.skill-row{
+  display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:center;
+  background:linear-gradient(180deg,#fdf6df,#f7ead0); border:1px solid var(--line);
+  border-radius:14px; padding:16px 20px;
+}
+.skill-row b{font-family:"Cinzel"; font-size:1rem}
+.skill-row span{color:var(--ink-soft); font-size:.94rem}
+
+/* ---------- processo ---------- */
+.process-sec{background:linear-gradient(180deg,rgba(184,134,43,.10),transparent 55%)}
+.timeline{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; counter-reset:step}
+.step{
+  position:relative; background:linear-gradient(180deg,#fdf6df,#f7ead0);
+  border:1px solid var(--line); border-radius:16px; padding:52px 18px 20px;
+}
+.step::before{
+  counter-increment:step; content:counter(step);
+  position:absolute; top:16px; left:18px; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; font-family:"Cinzel"; font-weight:900; color:#2e1f05;
+  background:radial-gradient(circle at 35% 30%, var(--gold-3), var(--gold) 75%);
+  border:1px solid #8a6414;
+}
+.step h3{font-size:1.05rem; margin-bottom:7px}
+.step p{color:var(--ink-soft); font-size:.92rem}
+.next-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:26px}
+.next-card{
+  border:2px dashed rgba(142,47,34,.55); border-radius:16px; padding:20px;
+  background:rgba(253,246,223,.55);
+}
+.next-card .future{
+  font-size:.7rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--red);
+}
+.next-card h3{font-size:1.08rem; margin:8px 0 7px}
+.next-card p{color:var(--ink-soft); font-size:.92rem}
+
+/* ---------- cta / footer ---------- */
+.cta-sec{padding:0 0 80px}
+.cta-box{
+  background:
+    radial-gradient(700px 300px at 50% -60px, rgba(227,188,94,.3), transparent 62%),
+    linear-gradient(180deg,#2a2019,#171009);
+  border:2px solid var(--gold); border-radius:20px; color:var(--parch);
+  padding:52px 34px; text-align:center; box-shadow:var(--shadow);
+}
+.cta-box h2{font-size:clamp(1.8rem,4vw,2.6rem); color:#fdf3d8; margin-bottom:12px}
+.cta-box p{color:#d9c491; max-width:38rem; margin:0 auto 26px}
+.cta-box .hero-ctas{justify-content:center; margin:0}
+footer{
+  border-top:2px solid var(--gold); background:#171009; color:#c9b183;
+  padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  font-size:.9rem;
+}
+footer .wrap{display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:space-between}
+footer b{color:var(--gold-2); font-family:"Cinzel"}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr; gap:38px}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .class-layout{grid-template-columns:1fr}
+  .map-layout{grid-template-columns:1fr}
+  .tech-layout{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .next-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  section{padding:52px 0}
+  .hero{padding:44px 0 56px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{flex-direction:row; flex-wrap:wrap}
+  .mock-right{flex-direction:row; align-items:start}
+  .mock-right .minimap{width:118px; flex:0 0 118px}
+  .feat-grid{grid-template-columns:1fr}
+  .class-grid{grid-template-columns:repeat(2,1fr)}
+  .skill-row{grid-template-columns:1fr; gap:4px}
+  .timeline{grid-template-columns:1fr}
+  .next-grid{grid-template-columns:1fr}
+  .topnav a{padding:10px 9px; font-size:.86rem}
+  .map-zoom{margin-left:0}
+  .cta-box{padding:40px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marker.sel .halo{animation:none; opacity:.9}
+  .btn,.class-card{transition:none}
+}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Crônicas de Valdoria — início">
+      <span class="crest" aria-hidden="true">V</span>
+      <span><b>Crônicas de Valdoria</b><small>Portfólio · Luckas Souza</small></span>
+    </a>
+    <nav class="topnav" aria-label="Seções da vitrine">
+      <a href="#construido">O que foi construído</a>
+      <a href="#classes">Vocações</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#processo">Processo</a>
+      <a class="cta" href="https://github.com/LuckasSouzahd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Projeto de portfólio · Portal de servidor MMORPG</p>
+      <h1>Crônicas de <span class="gold">Valdoria OT</span></h1>
+      <p class="lead">Um portal completo de servidor no estilo clássico dos MMORPGs 2D — <strong>status e rates, rankings, guildas, houses, mapa interativo, mercado, criação de conta e personagem, área do jogador e painel do dono</strong> — com identidade visual original em pergaminho, pedra, madeira e dourado.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#mapa">Explorar o mapa</a>
+        <a class="btn btn-ghost" href="#construido">Ver o que foi construído</a>
+      </div>
+      <div class="hero-stats" aria-label="Números do projeto">
+        <div class="hstat"><b>10</b><span>Regiões</span></div>
+        <div class="hstat"><b>9</b><span>Hunts</span></div>
+        <div class="hstat"><b>6</b><span>Quests</span></div>
+        <div class="hstat"><b>4</b><span>Vocações</span></div>
+      </div>
+      <p class="hero-note">Arte, nomes, mapa e personagens 100% originais, criados para este projeto demonstrativo.</p>
+    </div>
+
+    <div class="mock" role="img" aria-label="Mockup da tela do servidor: menu lateral, personagem com barras de vida, mana e experiência, minimapa e ranking">
+      <div class="mock-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        VALDORIA — MUNDO ONLINE
+        <span class="online">● 1.284 online</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-side" aria-hidden="true">
+          <span class="on">Início</span><span>Notícias</span><span>Highscores</span>
+          <span>Guildas</span><span>Houses</span><span>Mapa</span>
+          <span>Mercado</span><span>Minha conta</span><span>Suporte</span>
+        </div>
+        <div class="mock-main">
+          <h3>Kael, o Cavaleiro</h3>
+          <p class="sub">Nível 212 · Guilda Lâminas do Amanhecer · Capital do Reino</p>
+          <div class="bar-row"><span>VIDA</span><div class="bar"><i class="hp"></i></div><span>2.480 / 2.880</span></div>
+          <div class="bar-row"><span>MANA</span><div class="bar"><i class="mp"></i></div><span>640 / 1.000</span></div>
+          <div class="bar-row"><span>XP</span><div class="bar"><i class="xp"></i></div><span>72% p/ 213</span></div>
+          <div class="mock-cards">
+            <div class="mcard"><b>Rates 50x → 3x</b><span>Experiência por estágios de nível</span></div>
+            <div class="mcard"><b>PvP aberto</b><span>Frags, skull e guerras de guilda</span></div>
+          </div>
+          <div class="mock-news">
+            <b>O portão de Valdoria está quase aberto</b>
+            <p>Semana de boas-vindas com bônus de experiência e invasão no Porto das Marés.</p>
+          </div>
+        </div>
+        <div class="mock-right">
+          <div>
+            <h4>MINIMAPA</h4>
+            <div class="minimap" aria-hidden="true">
+              <svg viewBox="0 0 200 150">
+                <rect width="200" height="150" fill="#1d4e66"/>
+                <path d="M38 22 L86 10 L140 20 L168 52 L158 104 L118 136 L62 132 L30 96 L26 52 Z" fill="#7fa653"/>
+                <path d="M38 22 L86 10 L140 20 L150 36 L96 44 L52 40 Z" fill="#e8eef2"/>
+                <path d="M118 136 L158 104 L168 52 L140 66 L128 104 Z" fill="#d9b96a"/>
+                <path d="M30 96 L62 132 L92 128 L76 92 L44 80 Z" fill="#3f6b35"/>
+                <path d="M96 44 C92 70 100 92 96 128" stroke="#2e86b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <circle cx="96" cy="78" r="6" fill="#e3bc5e" stroke="#2b1d12" stroke-width="2"/>
+                <circle cx="52" cy="58" r="4" fill="#c0392b" stroke="#fdf3d8" stroke-width="1.6"/>
+                <circle cx="140" cy="96" r="4" fill="#5b3a8e" stroke="#fdf3d8" stroke-width="1.6"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h4>TOP NÍVEL</h4>
+            <div class="rank">
+              <div><span>1. Kael</span><b>212</b></div>
+              <div><span>2. Lyra</span><b>208</b></div>
+              <div><span>3. Bram</span><b>201</b></div>
+              <div><span>4. Selene</span><b>197</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= O QUE FOI CONSTRUÍDO ================= -->
+<section id="construido">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Escopo entregue</p>
+      <h2>O que foi construído</h2>
+      <p>Não é uma tela solta: é a experiência inteira do jogador e do dono do servidor, navegável de ponta a ponta na prévia — do cadastro ao painel administrativo.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <h3>Status, rates e notícias</h3>
+        <p>Mundo, jogadores online, rates de experiência por estágios (50x até 3x), regras de PvP, frags e skull — com painel de notícias do reino.</p>
+        <ul><li>Status do servidor</li><li>Rates por estágio</li><li>PvP / frags</li><li>Notícias</li></ul>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Personagens e highscores</h3>
+        <p>Busca de personagem com ficha completa e rankings por nível, magic level e outras categorias, com mortes recentes e jogadores online.</p>
+        <ul><li>Busca de personagem</li><li>Highscores</li><li>Mortes recentes</li><li>Online agora</li></ul>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M12 8v6M9 11h6"/></svg></div>
+        <h3>Guildas, guerras e houses</h3>
+        <p>Guildas em destaque com brasões, guerras declaradas, convites, casas e guildhalls com sistema de lances demonstrativo.</p>
+        <ul><li>Guildas</li><li>Guerras</li><li>Houses com lance</li><li>Convites</li></ul>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <h3>Mapa, hunts e quests</h3>
+        <p>Mapa original com 10 regiões, 9 hunts, 6 quests, bosses e eventos — cada ponto com nível recomendado, loot e descrição.</p>
+        <ul><li>10 regiões</li><li>9 hunts</li><li>6 quests</li><li>Bosses</li></ul>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+        <h3>Mercado e loja</h3>
+        <p>Ofertas de jogadores com filtros, loja do reino e carrinho funcional no cliente — fluxo completo de compra demonstrativo.</p>
+        <ul><li>Mercado</li><li>Filtros</li><li>Loja</li><li>Carrinho</li></ul>
+      </article>
+      <article class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+        <h3>Conta, jogador e dono</h3>
+        <p>Criação de conta e personagem com validação em tempo real, outfit personalizável, área do jogador, regras, suporte e painel do dono.</p>
+        <ul><li>Cadastro validado</li><li>Outfit por classe</li><li>Área do jogador</li><li>Painel do dono</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLASSES ================= -->
+<section id="classes" class="classes-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Vocações</p>
+      <h2>Cada classe, um desenho</h2>
+      <p>Na criação de personagem, trocar a vocação muda o desenho na hora — armadura e escudo, arco e capa, manto natural ou túnica arcana. Toque numa classe e teste as cores do outfit.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="class-layout">
+      <div>
+        <div class="class-grid" id="classGrid" role="group" aria-label="Escolher vocação"></div>
+        <p class="class-note">Pixel art original desenhada em canvas, sem nenhum sprite de terceiros. As cores escolhidas são aplicadas aos quatro desenhos, como na prévia do jogo.</p>
+      </div>
+      <aside class="class-detail" aria-live="polite">
+        <p class="role" id="clsRole">Linha de frente</p>
+        <h3 id="clsName">Cavaleiro</h3>
+        <p id="clsDesc"></p>
+        <div id="clsAttrs"></div>
+        <div class="swatches">
+          <p>Cor do outfit</p>
+          <div class="swatch-row" id="swatchRow" role="group" aria-label="Cor do outfit"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAPA ================= -->
+<section id="mapa" class="map-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Destaque visual</p>
+      <h2>Mapa de Valdoria</h2>
+      <p>O mapa refeito com foco: grande, nítido e legível. Terrenos diferenciados, rotas entre as cidades, rio, montanhas e marcadores de hunt, quest, boss e porto. Clique num ponto — ou numa região da lista — para aproximar e ver os detalhes.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="map-layout">
+      <div>
+        <div class="map-frame">
+          <div class="map-tools" role="group" aria-label="Filtros do mapa">
+            <button class="chip on" data-filter="all" type="button">Tudo</button>
+            <button class="chip" data-filter="cidade" type="button">Cidades</button>
+            <button class="chip" data-filter="hunt" type="button">Hunts</button>
+            <button class="chip" data-filter="quest" type="button">Quests</button>
+            <button class="chip" data-filter="boss" type="button">Bosses</button>
+            <div class="map-zoom">
+              <button class="zbtn" id="zoomOut" type="button" aria-label="Diminuir zoom">−</button>
+              <button class="zbtn" id="zoomIn" type="button" aria-label="Aumentar zoom">+</button>
+              <button class="zbtn wide" id="zoomReset" type="button">Centralizar</button>
+            </div>
+          </div>
+          <div class="map-viewport">
+            <svg id="worldMap" viewBox="0 0 1000 640" role="group" aria-label="Mapa original demonstrativo do mundo de Valdoria com regiões clicáveis"></svg>
+          </div>
+          <div class="map-legend" aria-label="Legenda do mapa">
+            <span><i class="lg-dot" style="background:#e3bc5e"></i>Cidade / porto</span>
+            <span><i class="lg-dot" style="background:#c0392b"></i>Hunt</span>
+            <span><i class="lg-dot" style="background:#2e86b8"></i>Quest</span>
+            <span><i class="lg-dot" style="background:#7d4fc9"></i>Boss</span>
+            <span><i class="lg-line"></i>Rota entre cidades</span>
+          </div>
+        </div>
+        <div class="region-list">
+          <h4>REGIÕES DE VALDORIA</h4>
+          <div class="region-btns" id="regionBtns"></div>
+        </div>
+        <p class="map-note">Mapa original e demonstrativo, desenhado em SVG para este projeto — não reproduz nenhum mapa oficial.</p>
+      </div>
+      <aside class="region-panel" aria-live="polite">
+        <span class="tag" id="rgTag">Capital</span>
+        <h3 id="rgName">Capital do Reino</h3>
+        <p id="rgDesc"></p>
+        <ul class="region-facts">
+          <li><span>Tipo</span><b id="rgType">—</b></li>
+          <li><span>Nível recomendado</span><b id="rgLevel">—</b></li>
+          <li><span>Destaque</span><b id="rgLoot">—</b></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECNOLOGIAS ================= -->
+<section id="tecnologias">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Engenharia da prévia</p>
+      <h2>Tecnologias e habilidades demonstradas</h2>
+      <p>Tudo que aparece nesta vitrine foi construído e testado na prévia navegável. O que ainda não existe — backend, banco e pagamento real — está listado como evolução, sem maquiagem.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="tech-layout">
+      <div class="tech-card">
+        <h3>Stack utilizada</h3>
+        <div class="tech-tags">
+          <span>HTML5 semântico</span><span>CSS responsivo</span><span>JavaScript</span>
+          <span>Canvas / pixel art</span><span>SVG interativo</span><span>UX mobile-first</span>
+          <span>Formulários e validação</span><span>Estado no cliente</span>
+          <span>Filtros e busca</span><span>Carrinho</span><span>Painel administrativo</span>
+        </div>
+        <p>Sem frameworks pesados: a prévia roda em qualquer navegador moderno, do celular ao desktop, e o código completo fica guardado em repositório privado.</p>
+      </div>
+      <div class="skill-rows">
+        <div class="skill-row"><b>Interface temática</b><span>Identidade pergaminho/pedra/dourado consistente em todas as telas, com janela estilo cliente clássico.</span></div>
+        <div class="skill-row"><b>Interação rica</b><span>Mapa com zoom, foco e filtros; outfit que muda por classe e cor; rankings e busca de personagem.</span></div>
+        <div class="skill-row"><b>Formulários sérios</b><span>Cadastro com regra visível, contador de caracteres, validação ao digitar e correção automática de espaços.</span></div>
+        <div class="skill-row"><b>Fluxos completos</b><span>Criar conta → criar personagem → área do jogador; mercado → carrinho; houses → lance; suporte → chamado.</span></div>
+        <div class="skill-row"><b>Administração</b><span>Painel do dono demonstrativo para ajustar nome do mundo, rates e acompanhar a operação do servidor.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESSO ================= -->
+<section id="processo" class="process-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Como foi feito</p>
+      <h2>Processo por etapas</h2>
+      <p>Construção iterativa, com revisão e ajuste a cada entrega — do conceito ao mapa refeito para a vitrine.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="timeline">
+      <article class="step"><h3>Conceito e identidade</h3><p>Mundo original Valdoria, nome, rates por estágios e visual clássico em pergaminho, pedra e dourado.</p></article>
+      <article class="step"><h3>Portal do jogador</h3><p>Status, notícias, highscores, busca de personagem, guildas, houses, mercado e loja.</p></article>
+      <article class="step"><h3>Conta e personagem</h3><p>Cadastro validado, quatro vocações com desenho próprio e outfit personalizável por cor.</p></article>
+      <article class="step"><h3>Mundo e conteúdo</h3><p>10 regiões, 9 hunts, 6 quests, bosses, eventos, regras completas e painel do dono.</p></article>
+      <article class="step"><h3>Refino e vitrine</h3><p>Correção do cadastro, mapa refeito com foco e zoom, e esta apresentação pública do projeto.</p></article>
+    </div>
+
+    <div class="next-grid" aria-label="Próximos passos possíveis">
+      <article class="next-card"><span class="future">Evolução futura</span><h3>Backend e autenticação</h3><p>Contas reais com login seguro, sessões e permissões de jogador, staff e dono.</p></article>
+      <article class="next-card"><span class="future">Evolução futura</span><h3>Banco de dados</h3><p>Personagens, guildas, houses e mercado persistidos e sincronizados com o servidor.</p></article>
+      <article class="next-card"><span class="future">Evolução futura</span><h3>Integração com a base do cliente</h3><p>Ligação com a base/VPS do dono do servidor: online real, rankings ao vivo e mortes em tempo real.</p></article>
+      <article class="next-card"><span class="future">Evolução futura</span><h3>Loja real</h3><p>Pagamentos, entrega automática de itens e histórico de compras do jogador.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<div class="cta-sec">
+  <div class="wrap">
+    <div class="cta-box">
+      <h2>Quer um portal assim para o seu servidor?</h2>
+      <p>Sou Luckas Souza, desenvolvedor fullstack. Construo portais de servidor, sistemas administrativos e vitrines de portfólio sob medida — do visual à operação. O código deste projeto é privado; a apresentação é esta que você acabou de ver.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="https://github.com/LuckasSouzahd" target="_blank" rel="noopener">Perfil no GitHub · @LuckasSouzahd</a>
+        <a class="btn btn-ghost" href="#mapa">Rever o mapa</a>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Crônicas de Valdoria OT</b> — projeto demonstrativo de portfólio</span>
+    <span>Arte, mapa e nomes originais · Sem afiliação com a CipSoft</span>
+    <span>Desenvolvido por Luckas Souza</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   VOCAÇÕES — pixel art original em canvas
+   Cada classe tem desenho próprio; a cor "A" é o outfit.
+   ============================================================ */
+var CLASSES = [
+  {
+    id:"cavaleiro", name:"Cavaleiro", sub:"Espada e escudo", role:"Linha de frente",
+    desc:"Armadura pesada, espada e escudo. Segura a frente da batalha e protege o grupo enquanto os outros causam dano.",
+    attrs:[["Defesa",95],["Vida",92],["Ataque físico",74],["Magia",22]],
+    map:[
+      "......RRR.......",
+      ".....RRRRR......",
+      "....MMMMMMM.....",
+      "...MMMMMMMMM....",
+      "...MMSSSSSMM....",
+      "...MMSESESMM....",
+      "....SSSSSSS.....",
+      "..AAAAAAAAAAA.W.",
+      ".SAAAAAAAAAAASW.",
+      ".GAAAMGGMAAA.GW.",
+      ".GGAAMGGMAA..GW.",
+      ".GGAAAAAAAA..GW.",
+      "..AAAAAAAA...W..",
+      "..AAA...AAA.....",
+      "..DDD...DDD.....",
+      ".DDDD...DDDD...."
+    ]
+  },
+  {
+    id:"paladino", name:"Paladino", sub:"Arco e capa", role:"Dano à distância",
+    desc:"Arqueiro de capa longa e mira precisa. Causa dano de longe, se move rápido e ainda apoia o grupo com magias de luz.",
+    attrs:[["Ataque à distância",90],["Velocidade",84],["Vida",68],["Magia",48]],
+    map:[
+      ".....HHHHH......",
+      "....HHHHHHH.....",
+      "....HSSSSH..W...",
+      "....SSESESS.W.W.",
+      ".....SSSSS..W..W",
+      "..AAAAAAAAA.W..W",
+      ".SAAAAAAAAASW..W",
+      ".CAAAAAAAAA.W..W",
+      ".CCAAAGGAA..W..W",
+      ".CCCAAAAA...W..W",
+      ".CCCAAAAA...W.W.",
+      "..CAAAAAA....WW.",
+      "..AAA.AAA.......",
+      "..AAA.AAA.......",
+      "..DDD.DDD.......",
+      ".DDDD.DDDD......"
+    ]
+  },
+  {
+    id:"druida", name:"Druida", sub:"Manto e cajado", role:"Cura e natureza",
+    desc:"Manto natural e cajado de madeira viva. Cura o grupo, controla o campo com raízes e gelo e mantém todos de pé.",
+    attrs:[["Cura",94],["Magia",82],["Vida",60],["Defesa",45]],
+    map:[
+      ".....GGGGG......",
+      "....GGGGGGG.....",
+      "....HSSSSH......",
+      "....SSESESS..L..",
+      ".....SSSSS..LLL.",
+      "...AAAAAAAA..L..",
+      "..SAAAAAAAAASW..",
+      "..AAAAAAAAAA.W..",
+      "..AAAGGAAAAA.W..",
+      "..AAAAAAAAAA.W..",
+      "..AAAAAAAAAA.W..",
+      ".AAAAAAAAAAAAW..",
+      ".AAAAAAAAAAAAW..",
+      ".AAAAAAAAAAAA...",
+      "..DDD...DDD.....",
+      ".DDDD...DDDD...."
+    ]
+  },
+  {
+    id:"feiticeiro", name:"Feiticeiro", sub:"Túnica e orbe", role:"Dano mágico",
+    desc:"Chapéu pontudo, túnica arcana e cajado com orbe. O maior dano em área do jogo — frágil de perto, devastador de longe.",
+    attrs:[["Magia",97],["Dano em área",93],["Vida",46],["Defesa",34]],
+    map:[
+      ".......AA.......",
+      "......AAAA......",
+      ".....AAAAAA.....",
+      "....AAAAAAAA....",
+      "...AAAAAAAAAA...",
+      "....SSSSSS..OO..",
+      "....SESESS.OOOO.",
+      ".....SSSS...OO..",
+      "...AAAAAAAA.W...",
+      "..SAAAAAAAAASW..",
+      "..AAAAGGAAAA.W..",
+      "..AAAAAAAAAA.W..",
+      "..AAAAAAAAAA.W..",
+      ".AAAAAAAAAAAAW..",
+      ".AAAAAAAAAAAA...",
+      "..DDD...DDD.....",
+      ".DDDD...DDDD...."
+    ]
+  }
+];
+var OUTFITS = [
+  {name:"Azul real",   a:"#2e5f9e", c:"#1d3f68"},
+  {name:"Vermelho",    a:"#a83226", c:"#6e1f16"},
+  {name:"Verde mata",  a:"#3f7a35", c:"#274d20"},
+  {name:"Roxo arcano", a:"#6b439e", c:"#432a68"},
+  {name:"Dourado",     a:"#c9972f", c:"#8a6414"},
+  {name:"Preto",       a:"#3a3a42", c:"#1e1e24"}
+];
+var outfit = OUTFITS[0];
+var selectedClass = 0;
+
+function palette(){
+  return {
+    S:"#e8b98a", E:"#241a12", R:"#c0392b", M:"#b9c4cc", G:"#e3bc5e",
+    W:"#8a5a2b", D:"#4a3220", H:"#5a4632", L:"#57a047", O:"#7dd3e8",
+    A:outfit.a, C:outfit.c
+  };
+}
+function drawSprite(canvas, cls){
+  var rows = cls.map, h = rows.length, w = 16, px = 8;
+  canvas.width = w*px; canvas.height = h*px;
+  var ctx = canvas.getContext("2d"), pal = palette();
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  /* sombra no chão */
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.beginPath();
+  ctx.ellipse(canvas.width/2, canvas.height-6, 42, 8, 0, 0, Math.PI*2);
+  ctx.fill();
+  for(var y=0;y<h;y++){
+    var row = rows[y];
+    for(var x=0;x<row.length;x++){
+      var ch = row[x];
+      if(ch === "." || !pal[ch]) continue;
+      ctx.fillStyle = pal[ch];
+      ctx.fillRect(x*px, y*px, px, px);
+      /* brilho sutil no topo do pixel */
+      ctx.fillStyle = "rgba(255,255,255,.14)";
+      ctx.fillRect(x*px, y*px, px, 2);
+    }
+  }
+}
+var classGrid = document.getElementById("classGrid");
+var classCanvases = [];
+CLASSES.forEach(function(cls, i){
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "class-card" + (i===0 ? " sel" : "");
+  btn.setAttribute("aria-pressed", i===0 ? "true" : "false");
+  var cv = document.createElement("canvas");
+  cv.setAttribute("aria-hidden","true");
+  var b = document.createElement("b"); b.textContent = cls.name;
+  var s = document.createElement("span"); s.textContent = cls.sub;
+  btn.appendChild(cv); btn.appendChild(b); btn.appendChild(s);
+  btn.addEventListener("click", function(){ selectClass(i); });
+  classGrid.appendChild(btn);
+  classCanvases.push(cv);
+  drawSprite(cv, cls);
+});
+function selectClass(i){
+  selectedClass = i;
+  var cls = CLASSES[i];
+  Array.prototype.forEach.call(classGrid.children, function(el, j){
+    el.classList.toggle("sel", j===i);
+    el.setAttribute("aria-pressed", j===i ? "true" : "false");
+  });
+  document.getElementById("clsRole").textContent = cls.role;
+  document.getElementById("clsName").textContent = cls.name;
+  document.getElementById("clsDesc").textContent = cls.desc;
+  document.getElementById("clsAttrs").innerHTML = cls.attrs.map(function(a){
+    return '<div class="attr"><span>'+a[0]+'</span><div class="bar"><i style="width:'+a[1]+'%"></i></div></div>';
+  }).join("");
+}
+var swatchRow = document.getElementById("swatchRow");
+OUTFITS.forEach(function(o, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "swatch" + (i===0 ? " sel" : "");
+  b.style.background = o.a;
+  b.title = o.name;
+  b.setAttribute("aria-label", "Outfit " + o.name);
+  b.addEventListener("click", function(){
+    outfit = o;
+    Array.prototype.forEach.call(swatchRow.children, function(el,j){
+      el.classList.toggle("sel", j===i);
+    });
+    CLASSES.forEach(function(cls, j){ drawSprite(classCanvases[j], cls); });
+  });
+  swatchRow.appendChild(b);
+});
+selectClass(0);
+</script>
+<script>
+/* ============================================================
+   MAPA DE VALDORIA — SVG original, nítido em qualquer zoom
+   ============================================================ */
+var REGIONS = [
+  {id:"capital", name:"Capital do Reino", type:"cidade", tag:"Capital", x:505, y:318,
+   typeLabel:"Cidade principal", level:"Todos", loot:"Templo, mercado e guildhall",
+   desc:"O coração de Valdoria: templo de renascimento, mercado central, banco, casas dos jogadores e o salão das guildas. Toda jornada começa — e recomeça — aqui."},
+  {id:"porto", name:"Porto das Marés", type:"cidade", tag:"Porto", x:212, y:368,
+   typeLabel:"Cidade portuária", level:"8+", loot:"Navios, pesca e invasões",
+   desc:"Cidade costeira de pescadores e marinheiros. Daqui partem os navios para a Ilha do Farol — e é aqui que as invasões de piratas costumam desembarcar."},
+  {id:"picos", name:"Picos Gelados", type:"quest", tag:"Quest", x:468, y:128,
+   typeLabel:"Quest de exploração", level:"40+", loot:"Botas de gelo e runas de frio",
+   desc:"Cordilheira nevada ao norte. A quest da Coroa Congelada leva o grupo até o topo, entre yetis e ventos que apagam tochas."},
+  {id:"bosque", name:"Bosque Sombrio", type:"hunt", tag:"Hunt", x:292, y:196,
+   typeLabel:"Hunt de floresta", level:"25–60", loot:"Madeira rara e ervas",
+   desc:"Floresta densa onde a luz mal entra. Lobos, aranhas e espíritos da mata — hunt clássica para níveis médios em grupo."},
+  {id:"minas", name:"Minas Profundas", type:"hunt", tag:"Hunt", x:662, y:214,
+   typeLabel:"Hunt subterrânea", level:"50–90", loot:"Minérios e gemas",
+   desc:"Galerias escavadas sob as montanhas do leste. Anões corrompidos e golems guardam veios de minério valioso."},
+  {id:"deserto", name:"Deserto de Areias Rubras", type:"hunt", tag:"Hunt", x:792, y:306, labelPos:"top",
+   typeLabel:"Hunt de deserto", level:"60–110", loot:"Escaravelhos de ouro",
+   desc:"Dunas vermelhas e um oásis disputado. Escorpiões gigantes e saqueadores rondam as rotas de caravana."},
+  {id:"cripta", name:"Cripta do Rei Esquecido", type:"boss", tag:"Boss", x:618, y:118,
+   typeLabel:"Boss de masmorra", level:"120+", loot:"Coroa do Rei Esquecido",
+   desc:"Tumba selada nas montanhas do nordeste. O Rei Esquecido desperta para grupos que ousam descer até a câmara final."},
+  {id:"planicie", name:"Planície Dourada", type:"quest", tag:"Quest", x:566, y:438,
+   typeLabel:"Quest de escolta", level:"30+", loot:"Trigo dourado e reputação",
+   desc:"Campos de trigo a perder de vista. A quest da Colheita pede escolta às carroças contra bandidos da estrada."},
+  {id:"pantano", name:"Pântano de Névoa", type:"hunt", tag:"Hunt", x:306, y:476,
+   typeLabel:"Hunt de pântano", level:"70–120", loot:"Veneno concentrado",
+   desc:"Águas paradas, névoa eterna e criaturas venenosas. Hunt perigosa e lucrativa para quem leva antídoto."},
+  {id:"vulcao", name:"Vulcão Cinzento", type:"boss", tag:"Boss", x:756, y:478,
+   typeLabel:"Boss de raid", level:"150+", loot:"Escama do Dragão Cinzento",
+   desc:"A montanha que fuma no sudeste. No topo, o Dragão Cinzento guarda o maior tesouro de Valdoria — raid para guildas inteiras."},
+  {id:"farol", name:"Ilha do Farol", type:"quest", tag:"Quest", x:118, y:528,
+   typeLabel:"Quest de ilha", level:"20+", loot:"Mapa do tesouro",
+   desc:"Ilhota a sudoeste, alcançável de navio pelo Porto das Marés. O faroleiro guarda um mapa que ninguém conseguiu decifrar."}
+];
+var TYPE_COLOR = {cidade:"#e3bc5e", hunt:"#c0392b", quest:"#2e86b8", boss:"#7d4fc9"};
+
+var svg = document.getElementById("worldMap");
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){
+  var n = document.createElementNS(NS, tag);
+  for(var k in attrs) n.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+/* ---- fundo: oceano ---- */
+var defs = el("defs", {}, svg);
+var ocean = el("linearGradient", {id:"ocean", x1:"0", y1:"0", x2:"0", y2:"1"}, defs);
+el("stop", {offset:"0", "stop-color":"#1d5a78"}, ocean);
+el("stop", {offset:"1", "stop-color":"#123a52"}, ocean);
+var landGrad = el("linearGradient", {id:"land", x1:"0", y1:"0", x2:"0", y2:"1"}, defs);
+el("stop", {offset:"0", "stop-color":"#93b95e"}, landGrad);
+el("stop", {offset:"1", "stop-color":"#6f9a44"}, landGrad);
+var clip = el("clipPath", {id:"landClip"}, defs);
+var LAND = "M215,96 C300,58 430,52 560,66 C690,52 820,78 884,150 C930,230 918,340 856,438 C796,532 660,578 492,580 C340,582 214,540 168,440 C128,352 140,190 215,96 Z";
+el("path", {d:LAND}, clip);
+el("rect", {x:0, y:0, width:1000, height:640, fill:"url(#ocean)"}, svg);
+/* ondas */
+var waves = el("g", {stroke:"rgba(190,225,245,.35)", "stroke-width":2.4, fill:"none", "stroke-linecap":"round"}, svg);
+[[70,120],[880,90],[920,520],[60,300],[420,612],[700,606],[940,330],[90,610]].forEach(function(p){
+  el("path", {d:"M"+p[0]+","+p[1]+" q12,-9 24,0 q12,9 24,0"}, waves);
+});
+var sea1 = el("text", {x:500, y:34, "text-anchor":"middle", "font-size":19, "class":"sea-label"}, svg);
+sea1.textContent = "MAR DE VALDORIA";
+var sea2 = el("text", {x:64, y:452, "font-size":15, "class":"sea-label", transform:"rotate(-90 64 452)"}, svg);
+sea2.textContent = "BAÍA DAS MARÉS";
+
+/* ---- terra e biomas ---- */
+el("path", {d:LAND, fill:"url(#land)", stroke:"#e8d9a0", "stroke-width":7, "stroke-linejoin":"round"}, svg);
+var biomes = el("g", {"clip-path":"url(#landClip)"}, svg);
+/* neve ao norte */
+el("path", {d:"M120,40 L940,40 L940,150 C800,118 700,150 580,128 C450,104 320,140 200,118 C150,108 120,96 120,40 Z", fill:"#e9f1f5"}, biomes);
+/* floresta a oeste */
+el("path", {d:"M110,150 C220,140 330,170 350,260 C366,340 300,420 210,440 C150,452 110,420 104,330 C98,240 84,160 110,150 Z", fill:"#3f6b35"}, biomes);
+/* deserto a leste */
+el("path", {d:"M700,170 C800,150 920,200 930,300 C938,390 870,460 780,452 C700,444 656,380 662,300 C666,240 664,182 700,170 Z", fill:"#e0bd72"}, biomes);
+/* planície central */
+el("ellipse", {cx:540, cy:430, rx:190, ry:105, fill:"#a8c46a"}, biomes);
+/* pântano sudoeste */
+el("path", {d:"M150,420 C240,400 360,420 380,490 C396,552 320,600 230,592 C150,584 108,520 122,466 C128,440 132,426 150,420 Z", fill:"#4d6b4a"}, biomes);
+/* área vulcânica sudeste */
+el("path", {d:"M640,430 C730,404 850,430 880,500 C902,556 830,606 730,600 C640,594 586,540 600,486 C608,456 616,438 640,430 Z", fill:"#6e5a4e"}, biomes);
+/* dunas */
+var dunes = el("g", {stroke:"#c49b4a", "stroke-width":3, fill:"none", "stroke-linecap":"round", opacity:.8}, biomes);
+[[720,250],[800,220],[740,360],[850,380],[700,300]].forEach(function(p){
+  el("path", {d:"M"+p[0]+","+p[1]+" q26,-16 52,0"}, dunes);
+});
+/* poças do pântano */
+[[240,500],[320,530],[270,452],[350,486]].forEach(function(p){
+  el("ellipse", {cx:p[0], cy:p[1], rx:30, ry:11, fill:"#7fa88f", opacity:.75}, biomes);
+});
+/* rio principal */
+el("path", {d:"M478,110 C462,190 512,250 505,318 C498,392 540,470 522,578", fill:"none", stroke:"#2e86b8", "stroke-width":11, "stroke-linecap":"round", opacity:.9}, biomes);
+el("path", {d:"M478,110 C462,190 512,250 505,318 C498,392 540,470 522,578", fill:"none", stroke:"#7cc3e4", "stroke-width":4, "stroke-linecap":"round"}, biomes);
+/* lago */
+el("ellipse", {cx:430, cy:392, rx:44, ry:24, fill:"#2e86b8", opacity:.9}, biomes);
+
+/* montanhas */
+function mountain(x,y,s,fill,parent){
+  el("path", {d:"M"+(x-s)+","+(y+s*.75)+" L"+x+","+(y-s)+" L"+(x+s)+","+(y+s*.75)+" Z",
+    fill:fill, stroke:"rgba(43,29,18,.35)", "stroke-width":2, "stroke-linejoin":"round"}, parent);
+  el("path", {d:"M"+(x-s*.34)+","+(y-s*.42)+" L"+x+","+(y-s)+" L"+(x+s*.34)+","+(y-s*.42)+" L"+(x+s*.12)+","+(y-s*.3)+" L"+x+","+(y-s*.44)+" L"+(x-s*.12)+","+(y-s*.3)+" Z", fill:"#ffffff"}, parent);
+}
+var mounts = el("g", {}, svg);
+[[400,120,34],[452,104,40],[520,112,32],[572,100,38],[618,150,30],[660,128,34],[356,140,28]].forEach(function(m){
+  mountain(m[0],m[1],m[2],"#8d99a4",mounts);
+});
+/* vulcão */
+el("path", {d:"M700,540 L756,448 L812,540 Z", fill:"#57453a", stroke:"rgba(43,29,18,.4)", "stroke-width":2.5, "stroke-linejoin":"round"}, svg);
+el("path", {d:"M736,482 L756,448 L776,482 L764,474 L756,486 L746,474 Z", fill:"#e25822"}, svg);
+el("path", {d:"M756,486 C750,510 762,526 754,542", fill:"none", stroke:"#e25822", "stroke-width":6, "stroke-linecap":"round"}, svg);
+/* árvores da floresta */
+var trees = el("g", {}, svg);
+[[210,220],[258,186],[306,232],[228,286],[282,300],[190,330],[322,330],[248,356],[180,262],[330,180],[214,392],[286,398]].forEach(function(p){
+  el("path", {d:"M"+(p[0]-13)+","+(p[1]+14)+" L"+p[0]+","+(p[1]-20)+" L"+(p[0]+13)+","+(p[1]+14)+" Z",
+    fill:"#2c5226", stroke:"rgba(18,40,14,.5)", "stroke-width":1.6, "stroke-linejoin":"round"}, trees);
+  el("rect", {x:p[0]-2.5, y:p[1]+14, width:5, height:8, fill:"#5a3d22"}, trees);
+});
+/* ilha do farol */
+el("ellipse", {cx:118, cy:540, rx:64, ry:42, fill:"#7fa653", stroke:"#e8d9a0", "stroke-width":5}, svg);
+el("path", {d:"M112,540 L118,492 L124,540 Z", fill:"#f4e7c8", stroke:"#8e2f22", "stroke-width":2}, svg);
+el("rect", {x:111, y:512, width:14, height:8, fill:"#8e2f22"}, svg);
+el("circle", {cx:118, cy:488, r:6, fill:"#f6dd9a", stroke:"#b8862b", "stroke-width":2}, svg);
+
+/* rotas entre cidades */
+var roads = el("g", {fill:"none", stroke:"#e8c468", "stroke-width":3.4, "stroke-dasharray":"9 8", "stroke-linecap":"round", opacity:.95}, svg);
+el("path", {d:"M505,318 C420,330 300,352 212,368"}, roads);
+el("path", {d:"M505,318 C486,250 478,190 468,128"}, roads);
+el("path", {d:"M505,318 C620,322 720,316 792,306"}, roads);
+el("path", {d:"M505,318 C440,400 370,446 306,476"}, roads);
+el("path", {d:"M212,368 C170,430 140,482 118,528", "stroke-dasharray":"2 9", stroke:"#bfe0f2"}, roads);
+
+/* nomes de terreno */
+[["BOSQUE SOMBRIO",238,262,15],["PLANÍCIE DOURADA",462,522,14]].forEach(function(t){
+  var tx = el("text", {x:t[1], y:t[2], "text-anchor":"middle", "font-size":t[3], "class":"region-label"}, svg);
+  tx.textContent = t[0];
+});
+
+/* ---- marcadores ---- */
+var markerLayer = el("g", {}, svg);
+var markerEls = {};
+REGIONS.forEach(function(r){
+  var g = el("g", {"class":"marker", tabindex:"0", role:"button",
+    "aria-label": r.name + " — " + r.typeLabel}, markerLayer);
+  el("circle", {"class":"halo", cx:r.x, cy:r.y, r:14}, g);
+  el("circle", {"class":"core", cx:r.x, cy:r.y, r:11, fill:TYPE_COLOR[r.type]}, g);
+  el("circle", {cx:r.x, cy:r.y, r:4, fill:"#fdf3d8"}, g);
+  var rightSide = r.x > 700;
+  var labelAttrs = r.labelPos === "top"
+    ? {x:r.x, y:r.y-20, "text-anchor":"middle", "font-size":18}
+    : {x: rightSide ? r.x-17 : r.x+17, y: r.y+6,
+       "text-anchor": rightSide ? "end" : "start", "font-size":18};
+  var label = el("text", labelAttrs, g);
+  label.textContent = r.name;
+  g.addEventListener("click", function(){ selectRegion(r.id, true); });
+  g.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); selectRegion(r.id, true); }
+  });
+  markerEls[r.id] = g;
+});
+
+/* ---- lista de regiões ---- */
+var regionBtns = document.getElementById("regionBtns");
+REGIONS.forEach(function(r){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "region-btn"; b.textContent = r.name;
+  b.dataset.id = r.id;
+  b.addEventListener("click", function(){ selectRegion(r.id, true); });
+  regionBtns.appendChild(b);
+});
+
+/* ---- zoom / foco ---- */
+var view = {x:0, y:0, w:1000, h:640};
+var target = {x:0, y:0, w:1000, h:640};
+var animId = null;
+function clampView(v){
+  v.w = Math.max(300, Math.min(1000, v.w));
+  v.h = v.w * 0.64;
+  v.x = Math.max(0, Math.min(1000 - v.w, v.x));
+  v.y = Math.max(0, Math.min(640 - v.h, v.y));
+  return v;
+}
+function applyView(){
+  svg.setAttribute("viewBox", view.x+" "+view.y+" "+view.w+" "+view.h);
+}
+function animateView(){
+  var dx = target.x-view.x, dy = target.y-view.y, dw = target.w-view.w;
+  if(Math.abs(dx) < .6 && Math.abs(dy) < .6 && Math.abs(dw) < .6){
+    view = {x:target.x, y:target.y, w:target.w, h:target.h};
+    applyView(); animId = null; return;
+  }
+  view.x += dx*.16; view.y += dy*.16; view.w += dw*.16; view.h = view.w*.64;
+  applyView();
+  animId = requestAnimationFrame(animateView);
+}
+function goTo(v){
+  target = clampView(v);
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    view = {x:target.x, y:target.y, w:target.w, h:target.h};
+    applyView(); return;
+  }
+  if(!animId) animId = requestAnimationFrame(animateView);
+}
+function focusRegion(r){
+  var w = 440;
+  goTo({x:r.x - w/2, y:r.y - (w*.64)/2, w:w, h:w*.64});
+}
+document.getElementById("zoomIn").addEventListener("click", function(){
+  var cx = target.x + target.w/2, cy = target.y + target.h/2, w = target.w*.7;
+  goTo({x:cx-w/2, y:cy-(w*.64)/2, w:w, h:w*.64});
+});
+document.getElementById("zoomOut").addEventListener("click", function(){
+  var cx = target.x + target.w/2, cy = target.y + target.h/2, w = target.w*1.42;
+  goTo({x:cx-w/2, y:cy-(w*.64)/2, w:w, h:w*.64});
+});
+document.getElementById("zoomReset").addEventListener("click", function(){
+  goTo({x:0, y:0, w:1000, h:640});
+});
+
+/* ---- filtros ---- */
+var chips = document.querySelectorAll(".chip[data-filter]");
+Array.prototype.forEach.call(chips, function(chip){
+  chip.addEventListener("click", function(){
+    Array.prototype.forEach.call(chips, function(c){ c.classList.remove("on"); });
+    chip.classList.add("on");
+    var f = chip.dataset.filter;
+    REGIONS.forEach(function(r){
+      var show = (f === "all" || r.type === f);
+      markerEls[r.id].style.opacity = show ? "1" : ".13";
+      markerEls[r.id].style.pointerEvents = show ? "auto" : "none";
+    });
+  });
+});
+
+/* ---- seleção ---- */
+function selectRegion(id, zoom){
+  var r = null;
+  REGIONS.forEach(function(x){ if(x.id === id) r = x; });
+  if(!r) return;
+  REGIONS.forEach(function(x){
+    markerEls[x.id].classList.toggle("sel", x.id === id);
+  });
+  Array.prototype.forEach.call(regionBtns.children, function(b){
+    b.classList.toggle("sel", b.dataset.id === id);
+  });
+  document.getElementById("rgTag").textContent = r.tag;
+  document.getElementById("rgTag").style.background = TYPE_COLOR[r.type];
+  document.getElementById("rgName").textContent = r.name;
+  document.getElementById("rgDesc").textContent = r.desc;
+  document.getElementById("rgType").textContent = r.typeLabel;
+  document.getElementById("rgLevel").textContent = r.level;
+  document.getElementById("rgLoot").textContent = r.loot;
+  if(zoom) focusRegion(r);
+}
+selectRegion("capital", false);
+applyView();
+</script>
+</body>
+</html>
