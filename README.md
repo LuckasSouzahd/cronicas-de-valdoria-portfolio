@@ -18,3 +18,8 @@ Esta página apresenta o conceito e as funcionalidades demonstrativas do site de
 ## Autor
 
 GitHub: [@LuckasSouzahd](https://github.com/LuckasSouzahd)
+
+## ▶️ Demonstração
+
+**[Abrir a vitrine ao vivo](https://luckassouzahd.github.io/cronicas-de-valdoria-portfolio/)** — apresentação do jogo, direto no navegador.
+
